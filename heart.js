@@ -79,7 +79,13 @@ function render(now){
   if(!reduced || age<3) requestAnimationFrame(render)
 }
 document.querySelector('button').onclick=()=>{
-  document.querySelector('span').style.opacity=0
+  const label=document.querySelector('span')
+  label.textContent='Люблю тебя❤️'
+  label.style.cssText='font:600 clamp(20px,5vw,28px) system-ui;color:#fff;text-shadow:0 0 12px #008aff,0 0 26px #006aff;bottom:max(9%,env(safe-area-inset-bottom))'
+  if(!reduced) label.animate([
+    {opacity:0,transform:'translateY(8px) scale(.9)'},
+    {opacity:1,transform:'translateY(0) scale(1)'}
+  ],{duration:550,easing:'ease-out'})
   if(time-burst<.5)return
   if(reduced && time-burst>=3) requestAnimationFrame(render)
   burst=time
